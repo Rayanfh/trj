@@ -20,4 +20,4 @@ for n in ('strength','combat','cardio','balance','aqua','door','plate','pin','he
     if n=='pin': im=im.resize((240,240),Image.LANCZOS)
     im.save(f'../site/assets/img/{n}.webp',quality=84,method=6)
 P
-for s in tall wide; do ffmpeg -y -v error -framerate 24 -i out/$s/f%03d.png -c:v libx264 -preset veryslow -crf 20 -pix_fmt yuv420p -movflags +faststart ../site/assets/video/hero-$s.mp4; done
+for s in tall wide; do ffmpeg -y -v error -framerate 24 -start_number 7 -i out/$s/f%03d.png -c:v libx264 -preset veryslow -crf 20 -pix_fmt yuv420p -movflags +faststart ../site/assets/video/hero-$s.mp4; done
