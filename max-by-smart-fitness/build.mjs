@@ -22,7 +22,7 @@ if (i > 0) {
   const files = {}
   for (const dir of ['img', 'video', 'fonts']) for (const f of await readdir(`site/assets/${dir}`)) files[`assets/${dir}/${f}`] = `data:${type[f.split('.').pop()]};base64,${(await readFile(`site/assets/${dir}/${f}`)).toString('base64')}`
   // Each asset is embedded once and shared by both languages through window.ASSETS.
-  const used = (s) => s.replace(/assets\/fonts\/[\w.-]+/g, (m) => files[m] || m)
+  const used = (s) => s.replace(/assets\/(?:fonts|img)\/[\w.-]+/g, (m) => files[m] || m)
   let html = page('ar', { css: used(css), js }).replace(/<link rel="(preload|icon)"[^>]*>/g, '').replace(/<meta property="og:image"[^>]*>/, '')
   html = html.replace(/(src|srcset)="(assets\/[^"]+)"/g, 'data-$1="$2"')
   const map = Object.fromEntries(Object.entries(files).filter(([k]) => !k.includes('fonts') && !k.includes('share')))
