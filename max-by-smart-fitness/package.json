@@ -1,0 +1,11 @@
+{
+  "name": "max-by-smart-fitness",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check-prices": "node scripts/check-prices.mjs",
+    "test": "node --test scripts/*.test.mjs"
+  },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
